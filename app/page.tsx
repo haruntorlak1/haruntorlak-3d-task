@@ -192,6 +192,7 @@ export default function HomePage() {
   const dragThreshold = 6;
 
   useEffect(() => {
+    
     const fetchModels = async () => {
       try {
         const snapshot = await getDocs(collection(db, "sceneObjects"));
@@ -208,7 +209,7 @@ export default function HomePage() {
             scale: data.scale,
           } as ModelData;
         });
-
+console.log("Fetched models:", items);
         setModels(items);
       } catch (error) {
         console.error("Error loading models:", error);
@@ -408,15 +409,11 @@ export default function HomePage() {
     dragStartPointRef.current = null;
   };
 
-  if (isLoading) {
-    return (
-      <main className="grid h-screen w-screen place-items-center bg-gradient-to-br from-zinc-100 to-zinc-200">
-        <div className="rounded-2xl bg-white/80 px-6 py-4 text-zinc-700 shadow-lg backdrop-blur">
-          Loading scene...
-        </div>
-      </main>
-    );
-  }
+{isLoading && (
+  <div className="mt-3 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-sm font-medium text-amber-700">
+    Loading models...
+  </div>
+)}
 
   return (
     <main className="relative h-screen w-screen overflow-hidden bg-gradient-to-br from-zinc-100 via-stone-100 to-zinc-200">
@@ -500,7 +497,9 @@ export default function HomePage() {
               onPointerDownModel={handlePointerDownModel}
               registerRef={registerModelRef}
             />
+            
           ))}
+          
         </Suspense>
 
         <Floor onDragMove={handleDragMove} />
